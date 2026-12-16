@@ -1,0 +1,334 @@
+/* Light mode palette. Layout and artwork remain shared with the dark theme. */
+html[data-theme="light"] {
+  --bg: #fff;
+  --navy: #fffafa;
+  --card: #fffafa;
+  --soft: #fdf1f3;
+  --text: #21191b;
+  --muted: #56454a;
+  --line: #efd6dc;
+  --accent: #a71535;
+  --accent2: #981631;
+  --header: #ffffffed;
+  --shadow: 0 14px 32px #5c122013;
+  --crimson: #b51739;
+  --crimson-deep: #750c25;
+  --crimson-edge: #da8394;
+  --crimson-control-edge: #a86774;
+  --crimson-hover: #9e1532;
+  --crimson-tint: #fff0f3;
+  --crimson-glint: #dc3452;
+  --crimson-wave: #c92242;
+  --wave-visibility: .7;
+  --rose-wave: #ee91a3;
+  --crimson-heading: linear-gradient(130deg, #c21d3d, #830b26 84%);
+  --crimson-button: linear-gradient(155deg, #ba1c3e, #920e2b 55%, #6f0a22);
+  --crimson-button-hover: linear-gradient(155deg, #c32346, #a01333 55%, #790b25);
+  --crimson-panel: linear-gradient(155deg, #fff, #fff8fa);
+  --crimson-shadow: 0 5px 18px #870c2614, inset 0 1px 8px #c9224208;
+  --crimson-halo: 0 5px 20px #a712312f;
+}
+html[data-theme="light"] main > section[id] { background: var(--bg); }
+html[data-theme="light"] #header {
+  --nav-gold: var(--accent2);
+  --nav-white: var(--text);
+  background: var(--header);
+}
+html[data-theme="light"] #header.scrolled { box-shadow: 0 5px 16px #6e10241b; }
+html[data-theme="light"] #header .nav {
+  background: linear-gradient(145deg, #fff, #fff7f9) padding-box,
+              linear-gradient(115deg, #f1c0cc, #e494a5 45%, #f8dce4) border-box;
+  box-shadow: var(--crimson-shadow);
+}
+html[data-theme="light"] #header :is(.brand, .brand-first) { color: var(--accent2); }
+html[data-theme="light"] #header .brand-sep { background: var(--line); }
+html[data-theme="light"] #header .links a { color: var(--text); }
+html[data-theme="light"] #header .links a:hover {
+  color: var(--crimson-deep); background: var(--crimson-tint); border-color: var(--crimson-edge);
+  box-shadow: var(--crimson-shadow);
+}
+html[data-theme="light"] #header .links a.active {
+  color: #fff; background: var(--crimson-button); border-color: var(--crimson-deep);
+  box-shadow: var(--crimson-halo);
+}
+html[data-theme="light"] #header :is(.theme-pill, .menu) {
+  background: #fff; color: var(--accent2); border-color: var(--crimson-edge);
+}
+html[data-theme="light"] #header :is(.menu[aria-expanded="true"], .theme-pill:hover) {
+  border-color: var(--crimson-hover); box-shadow: var(--crimson-shadow);
+}
+html[data-theme="light"] #header .sun-opt { background: var(--crimson-button); color: #fff; box-shadow: var(--crimson-halo); }
+@media (max-width: 950px) {
+  html[data-theme="light"] #header .links {
+    background: #fffafd; border-color: var(--crimson-edge); box-shadow: 0 12px 26px #770e2826;
+  }
+}
+
+html[data-theme="light"] :is(#header .brand-last, #home .hero-title .name-gold,
+  #about .about-title .name-gold, #skills .skills-title .name-gold, .services-title .title-gold,
+  .projects-title .title-gold, .reviews-title .title-gold, .faq-header h2 span, .contact-heading h2 span) {
+  color: var(--accent2);
+  background-image: var(--crimson-heading);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-theme="light"] :is(.hero-kicker,.about-kicker,.skills-kicker,.services-kicker,
+  .projects-kicker,.reviews-kicker,.faq-kicker,.contact-kicker,.about-card-ico,.skill-ico,.meta-ico) {
+  color: var(--accent2);
+}
+html[data-theme="light"] :is(#home .hero-kicker,#about .about-kicker,#skills .skills-kicker,.services-kicker,.reviews-stars-div) :is(.k-line,.r-line) {
+  background: linear-gradient(90deg, transparent, var(--crimson-edge));
+  box-shadow: none;
+}
+html[data-theme="light"] :is(#home .hero-kicker,#about .about-kicker,#skills .skills-kicker,.services-kicker,.reviews-stars-div) :is(.k-line,.r-line):last-child {
+  background: linear-gradient(90deg, var(--crimson-edge), transparent);
+}
+html[data-theme="light"] #home .hero-kicker .k-line::after { background: var(--crimson-glint); box-shadow: none; }
+html[data-theme="light"] #home .strip {
+  background: var(--crimson-panel) padding-box, linear-gradient(125deg, #f0b8c4, #bd5269, #efb5c2) border-box;
+  box-shadow: var(--crimson-shadow);
+}
+html[data-theme="light"] #home .strip-inner > span {
+  color: #fff; background: var(--crimson-button); border-color: var(--crimson-deep);
+}
+html[data-theme="light"] #home .strip ul { color: var(--text); }
+html[data-theme="light"] #home .strip li:last-child svg { color: var(--accent2); }
+
+html[data-theme="light"] :is(#home .actions .btn, #about .about-actions .btn, #services .services-cta-btn,
+  #work .proj-btn, #work .proj-filter[aria-pressed="true"], .contact-submit, .contact-copy-button,
+  .contact-draft-action, .service-arrow, #reviews .rev-arrow, #reviews .rev-pause) {
+  color: #fff;
+  background: var(--crimson-button);
+  border-color: var(--crimson-deep);
+  box-shadow: var(--crimson-shadow);
+}
+html[data-theme="light"] :is(#home .actions .btn, #about .about-actions .btn, #services .services-cta-btn,
+  #work .proj-btn, #work .proj-filter[aria-pressed="true"], .contact-submit, .contact-copy-button,
+  .contact-draft-action, .service-card:hover .service-arrow, #reviews .rev-arrow, #reviews .rev-pause):hover {
+  color: #fff;
+  background: var(--crimson-button-hover);
+  border-color: var(--crimson-deep);
+  box-shadow: var(--crimson-halo);
+}
+html[data-theme="light"] :is(.service-arrow svg, #work .proj-filter[aria-pressed="true"] svg) {
+  color: #fff; stroke: currentColor;
+}
+html[data-theme="light"] #work .proj-filter[aria-pressed="false"] {
+  background: #fff; color: var(--text); border-color: var(--crimson-edge);
+}
+html[data-theme="light"] #work .proj-filter[aria-pressed="false"]:hover {
+  background: var(--crimson-tint); color: var(--crimson-deep); border-color: var(--crimson-hover);
+}
+html[data-theme="light"] #work .proj-filter[aria-pressed="false"] svg { color: var(--accent2); }
+
+html[data-theme="light"] :is(#about .about-card, #skills .skill-card, #services .service-card, #work .proj-card, #reviews .rev-card) {
+  background: var(--crimson-panel);
+  border-color: var(--crimson-edge);
+  box-shadow: var(--crimson-shadow);
+}
+html[data-theme="light"] :is(#about .about-card, #skills .skill-card, #services .service-card, #work .proj-card, #reviews .rev-card):hover {
+  border-color: var(--crimson-hover); box-shadow: var(--crimson-halo);
+}
+html[data-theme="light"] #skills .skill-card::after {
+  background: linear-gradient(90deg, transparent, var(--crimson-edge), transparent);
+  box-shadow: none;
+}
+html[data-theme="light"] #skills .skill-card:hover .skill-ico { filter: drop-shadow(0 0 3px #b5173930); }
+html[data-theme="light"] :is(#skills .skill-card p, #services .service-body p) { color: var(--muted); }
+html[data-theme="light"] #services .service-body h3 { color: var(--text); }
+html[data-theme="light"] :is(#work .proj-badge,#reviews .rev-trust-ico) {
+  color: var(--accent2); background: var(--crimson-tint); border-color: var(--crimson-edge);
+}
+html[data-theme="light"] #work :is(.proj-badge svg,.proj-loc svg) { color: var(--accent2); }
+html[data-theme="light"] #work .proj-browser { background: var(--soft); border-color: var(--crimson-edge); }
+html[data-theme="light"] #work .projects-kicker::before,
+html[data-theme="light"] #work .projects-kicker::after,
+html[data-theme="light"] #work .projects-divider span {
+  background: linear-gradient(90deg, transparent, var(--crimson-edge)); box-shadow: none;
+}
+html[data-theme="light"] #work .projects-divider span:last-child { background: linear-gradient(90deg, var(--crimson-edge), transparent); }
+html[data-theme="light"] #services .service-card:focus-visible { outline-color: var(--crimson-hover); }
+html[data-theme="light"] #services .service-card:hover .service-arrow { box-shadow: var(--crimson-halo); }
+html[data-theme="light"] #reviews .rev-trust-bar { background: var(--crimson-panel); border-color: var(--crimson-edge); box-shadow: var(--crimson-shadow); }
+html[data-theme="light"] #reviews :is(.rev-quote,.rev-rating) { color: var(--accent2); }
+html[data-theme="light"] #reviews .rev-avatar {
+  background: linear-gradient(140deg, #f29aad, #ac1939 47%, #ffc6d0 73%, #8f102c);
+  box-shadow: var(--crimson-halo);
+}
+html[data-theme="light"] #reviews .rev-dot[aria-current="true"]::before { background: var(--crimson-button); box-shadow: var(--crimson-halo); }
+
+/* Use the existing carousel-wide disclosure, and keep the card and section heights. */
+html[data-theme="light"] #reviews .rev-demo-badge { display: none; }
+html[data-theme="light"] #reviews .rev-card {
+  --review-padding: clamp(10px, 1.8dvh, 19px);
+  --review-badge-space: 24.1875px;
+  padding-block: calc(var(--review-padding) + var(--review-badge-space) / 2);
+}
+html[data-theme="light"] #reviews .rev-disclosure {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 15px;
+}
+@media (min-width: 951px) and (max-height: 780px) {
+  html[data-theme="light"] #reviews .rev-card { --review-padding: 8px; }
+}
+@media (max-width: 680px) {
+  html[data-theme="light"] #reviews .rev-card { --review-padding: 12px; }
+}
+
+
+html[data-theme="light"] #faq {
+  --faq-gold: var(--accent2);
+  --faq-text: var(--text);
+  --faq-muted: var(--muted);
+  --faq-panel: #fff;
+  --faq-bg: var(--card);
+}
+html[data-theme="light"] #faq .faq-row {
+  background: var(--crimson-panel); border-color: var(--crimson-edge); box-shadow: var(--crimson-shadow);
+}
+html[data-theme="light"] #faq .faq-row[open] { border-color: var(--crimson-hover); box-shadow: var(--crimson-halo); }
+html[data-theme="light"] #faq .faq-row[open] summary { background: var(--crimson-tint); box-shadow: 0 1px var(--line); }
+
+html[data-theme="light"] #contact {
+  --contact-gold: var(--accent2);
+  --contact-ink: var(--text);
+  --contact-muted: var(--muted);
+  --contact-panel: var(--card);
+  --contact-deep: #fff;
+  --contact-line: var(--crimson-control-edge);
+}
+html[data-theme="light"] #contact :is(.contact-panel,.contact-method) {
+  background: var(--crimson-panel); border-color: var(--crimson-edge); box-shadow: var(--crimson-shadow);
+}
+html[data-theme="light"] #contact .contact-method-icon {
+  background: var(--crimson-button); border-color: var(--crimson-deep); box-shadow: var(--crimson-shadow); color: #fff;
+}
+html[data-theme="light"] #contact .contact-method-whatsapp .contact-method-icon {
+  background: linear-gradient(145deg, #25d366, #097740);
+  color: #fff;
+  border-color: #5ce78e;
+}
+html[data-theme="light"] #contact :is(input,select,textarea):focus {
+  border-color: var(--crimson-hover); box-shadow: 0 0 0 2px #b5173939;
+}
+
+html[data-theme="light"] #site-footer {
+  --footer-gold: #ffd1dc;
+  --footer-copy: #fff1f4;
+  background: linear-gradient(145deg, #a41332, #7e0c27 66%, #630a20);
+  border-top-color: #9d1b36;
+  color: #fff;
+}
+html[data-theme="light"] #site-footer .footer-brand strong {
+  background-image: linear-gradient(145deg, #fff7f9, #ffbacb);
+}
+html[data-theme="light"] #site-footer .footer-grid > :not(:first-child)::before,
+html[data-theme="light"] #site-footer .footer-heading::after {
+  background: linear-gradient(transparent, #ffb9cc93, transparent);
+}
+html[data-theme="light"] #site-footer .footer-list a::before { filter: brightness(0) invert(1); }
+html[data-theme="light"] #site-footer .footer-contact-row svg {
+  background: #fff1f418; border-color: #ffc0d0a3; box-shadow: none;
+}
+html[data-theme="light"] #site-footer .footer-bottom { border-color: #ffc9d16e; }
+html[data-theme="light"] #site-footer .footer-top { background: #68091e; color: #fff; border-color: #ffd0dc; }
+
+/* Reuse the existing paths and moving strokes with light-only pigment overrides. */
+html[data-theme="light"] :is(.nav-waves,.portrait-waves,.skills-waves,.services-waves,.projects-waves,
+  .reviews-waves,.faq-wave-art,.contact-waves,.footer-waves) stop { stop-color: var(--crimson-wave); }
+html[data-theme="light"] :is(.nav-waves,.portrait-waves,.skills-waves,.services-waves,.projects-waves,
+  .reviews-waves,.faq-wave-art,.contact-waves,.footer-waves) :is([id*="blue"],#skills-glass-lb,#skills-glass-rb,#skills-glass-bb) stop {
+  stop-color: var(--rose-wave);
+}
+html[data-theme="light"] :is(.nav-wave-light,.portrait-wave-light,.skills-wave-light,.service-wave-light,
+  .project-wave-light,.rev-wave-light,.faq-glint,.contact-light,.footer-wave-shine) { stroke: var(--crimson-glint); }
+html[data-theme="light"] :is(.nav-frame-light,.skill-border-shine rect,.service-border-light rect,.project-border-light rect,.rev-border-light rect) {
+  stroke: var(--crimson-glint); filter: drop-shadow(0 0 3px #c9194155);
+}
+html[data-theme="light"] :is(.nav-waves, .skills-waves, .faq-wave-art, .contact-waves) {
+  opacity: var(--wave-visibility);
+}
+html[data-theme="light"] :is(.services-waves,.projects-waves,.reviews-waves,.portrait-waves,#about .about-waves .portrait-waves) {
+  opacity: calc(.8 * var(--wave-visibility));
+}
+@media (max-width: 540px) {
+  html[data-theme="light"] .contact-waves-top { opacity: calc(.72 * var(--wave-visibility)); }
+}
+html[data-theme="light"] :is(.hero-waves,.about-waves) .wave-orb {
+  background: radial-gradient(circle, #d92a4b17, transparent 69%);
+}
+html[data-theme="light"] #home .hero-glow { background: radial-gradient(circle, #d92a4b25, transparent 68%); }
+html[data-theme="light"] #home .hero-desk-reflection { opacity: 0; }
+html[data-theme="light"] :is(#hero-circle-metal,#hero-sheen-left,#hero-sheen-right,#msGold,#faq-ornament-metal,
+  #faq-stage-aura,#faq-stage-gold,#faq-halo-stroke) stop { stop-color: var(--crimson-wave); }
+html[data-theme="light"] :is(#hero-circle-metal,#hero-sheen-left,#hero-sheen-right,#msGold,#faq-ornament-metal,
+  #faq-stage-aura,#faq-stage-gold,#faq-halo-stroke) stop:nth-child(even) { stop-color: var(--rose-wave); }
+html[data-theme="light"] .hero-metal-ring use:first-of-type { stroke: var(--crimson-glint); }
+html[data-theme="light"] #site-footer {
+  --crimson-wave: #ff829b;
+  --rose-wave: #ffd0db;
+  --crimson-glint: #fff0f4;
+}
+html[data-theme="light"] #footerMsGold stop { stop-color: #ffd1dd; }
+
+/* Keep the subject and halo opaque. Only the outer image pixels feather into white. */
+html[data-theme="light"] :is(#home .hero-portrait, #about .about-portrait) {
+  --portrait-edge-inline: linear-gradient(90deg, transparent, #000 1.2% 95%, transparent);
+  --portrait-edge-block: linear-gradient(180deg, transparent, #000 .75% 96%, transparent);
+  -webkit-mask-image: var(--portrait-edge-inline), var(--portrait-edge-block);
+  mask-image: var(--portrait-edge-inline), var(--portrait-edge-block);
+  filter: none;
+}
+html[data-theme="light"] #about .about-portrait {
+  --portrait-edge-inline: linear-gradient(90deg, transparent, #000 5% 98.8%, transparent);
+}
+
+/* The portrait files include their halos. Tint just the ring pixels in a masked display layer. */
+html[data-theme="light"] :is(#home .hero-stage,#about .about-visual)::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  width: 100%;
+  aspect-ratio: 1264 / 848;
+  background: var(--portrait-layer) center / 100% 100% no-repeat;
+  filter: hue-rotate(-64deg) saturate(1.45);
+  mask-image: radial-gradient(ellipse 26.7% 39.8% at var(--ring-x) 40.8%,
+    transparent 94%, #000 97.5% 102.5%, transparent 106%),
+    linear-gradient(#000 56%, transparent 73%);
+  mask-composite: intersect;
+}
+html[data-theme="light"] #home .hero-stage::after {
+  --portrait-layer: url("assets/muhammad-soban-hero-v2.webp");
+  --ring-x: 54%;
+  inset: 0 0 auto;
+}
+html[data-theme="light"] #about .about-visual { position: relative; }
+html[data-theme="light"] #about .about-visual::after {
+  --portrait-layer: url("assets/muhammad-soban-about-flipped.webp");
+  --ring-x: 46%;
+  max-width: 660px;
+  inset: 50% auto auto 0;
+  translate: 0 -50%;
+}
+@media (max-width: 950px) {
+  html[data-theme="light"] #about .about-visual::after { max-width: 485px; left: 50%; translate: -50% -50%; }
+}
+
+/* Tint the question-mark artwork region while leaving the laptop and plant visible. */
+html[data-theme="light"] #faq .faq-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 79%;
+  height: 79%;
+  left: 10.5%;
+  bottom: 16%;
+  background: url("assets/faq-question-mark.webp") center bottom / contain no-repeat;
+  filter: hue-rotate(-63deg) saturate(1.4);
+  clip-path: polygon(23% 31%,24% 17%,37% 5%,55% 1%,69% 5%,77% 17%,77% 34%,
+    68% 43%,60% 55%,60% 60%,55% 61%,63% 68%,62% 78%,51% 81%,41% 76%,
+    40% 68%,44% 61%,36% 58%,38% 45%,52% 31%,55% 24%,52% 17%,48% 19%,44% 32%);
+}
