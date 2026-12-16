@@ -1250,8 +1250,7 @@ html[data-theme=light] .rev-trust-ico {
 
 /* Keep only the service highlights visible until reviews are available. */
 .reviews-section:not(:has(.rev-card)) { padding-block: clamp(16px, 3vw, 32px); }
-.rev-slider-wrap:not(:has(.rev-card)),
-.rev-empty { display: none; }
+.rev-slider-wrap:not(:has(.rev-card)) { display: none; }
 .rev-carousel-body { display: flex; align-items: center; gap: 14px; }
 .rev-slider-wrap { display: flex; flex-direction: column; align-items: stretch; }
 .rev-controls { order: 1; position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-top: 17px; }
@@ -3241,12 +3240,12 @@ html[data-theme=light] #work .proj-card {
   --review-avatar-size: clamp(90px, 6.25vw, 110px);
   --review-radius: 22px;
   min-height: 0;
-  padding-block: clamp(17px, 3.5dvh, 36px);
+  padding-block: clamp(14px, 2.6dvh, 26px);
 }
 #reviews .reviews-container { width: 96%; max-width: none; }
 #reviews .reviews-head {
   max-width: none;
-  margin: 0 auto clamp(10px, 2.8dvh, 27px);
+  margin: 0 auto clamp(8px, 1.6dvh, 16px);
 }
 #reviews .reviews-kicker {
   gap: clamp(7px, 1.1vw, 16px);
@@ -3270,7 +3269,7 @@ html[data-theme=light] #work .proj-card {
 }
 #reviews .reviews-stars-div { margin-bottom: 0; }
 #reviews .reviews-stars-div .r-line { width: clamp(45px, 12vw, 218px); }
-#reviews .rev-slider-wrap { gap: 0; margin-bottom: clamp(8px, 2.1dvh, 20px); }
+#reviews .rev-slider-wrap { gap: 0; margin-bottom: clamp(7px, 1.5dvh, 14px); }
 #reviews .rev-carousel-body { gap: clamp(8px, 1.15vw, 18px); }
 #reviews .rev-viewport { padding: 15px 8px; margin: -15px -8px; }
 #reviews .rev-track { --rev-gap: clamp(13px, 1.35vw, 23px); }
@@ -3308,7 +3307,7 @@ html[data-theme=light] #reviews .rev-card {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: #102b3f;
+  background: #102b3f url("assets/reviews/demo-portraits.webp") 0 0 / 200% 200% no-repeat;
 }
 #reviews .rev-avatar-usman { background-position: 100% 0; }
 #reviews .rev-avatar-bilal { background-position: 0 100%; }
@@ -3324,17 +3323,6 @@ html[data-theme=light] #reviews .rev-card {
   line-height: 1.28;
   color: var(--muted);
 }
-#reviews .rev-demo-badge {
-  margin-top: 5px;
-  padding: 2px 7px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent2);
-  background: var(--card);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-}
 #reviews .rev-rating {
   justify-content: center;
   margin: 4px 0 6px;
@@ -3346,13 +3334,14 @@ html[data-theme=light] #reviews .rev-card {
   max-width: 36ch;
 }
 #reviews .rev-disclosure {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 12px;
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
   line-height: 1.25;
   text-align: center;
 }
-#reviews .rev-controls { margin-top: clamp(9px, 2.1dvh, 20px); }
+#reviews .rev-controls { margin-top: clamp(8px, 1.5dvh, 14px); }
 #reviews .rev-pause { min-height: 38px; border-color: #b3863a; }
 #reviews .rev-dot::before { width: 13px; height: 13px; }
 #reviews :is(.rev-arrow, .rev-dot, .rev-pause):focus-visible {
@@ -3427,7 +3416,7 @@ html[data-theme=light] #reviews .rev-card {
   #reviews .rev-edge-wave { height: 90px; }
 }
 @media (max-width: 680px) {
-  #reviews { padding-block: 22px; }
+  #reviews { padding-block: 16px; }
   #reviews .rev-arrow { width: 38px; height: 38px; }
   #reviews .rev-card { padding: 12px; }
 }
@@ -3462,7 +3451,6 @@ html[data-theme=light] #reviews .rev-card {
 }
 
 #reviewsSlider[hidden], #reviews[data-review-mode="hidden"] .rev-disclosure { display: none; }
-#reviews[data-review-mode="hidden"] .rev-empty { display: block; text-align: center; margin-bottom: 18px; }
 
 /* Off-screen decorative layers have fixed geometry and can skip rendering. */
 #main > section:not(#home) > :is(.about-waves, .skills-waves, .services-waves, .projects-waves, .reviews-waves, .faq-wave-art, .contact-waves) {
@@ -4314,7 +4302,7 @@ html[data-theme=light] #reviews .rev-card {
     </script>
   </section>
 
-  <section class="reviews-section" id="reviews" data-review-mode="hidden" data-review-motion="paused">
+  <section class="reviews-section" id="reviews" data-review-mode="sample" data-review-motion="paused">
     <div class="reviews-waves" aria-hidden="true">
       <svg class="rev-edge-wave" viewBox="0 0 1440 116" fill="none" preserveAspectRatio="none">
         <defs>
@@ -4360,6 +4348,7 @@ html[data-theme=light] #reviews .rev-card {
           <span class="reviews-stars-row"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 5 7 7-7 7-7-7z"/></svg></span>
           <span class="r-line right"></span>
         </div>
+        <p class="rev-disclosure" id="reviews-disclosure">Demo testimonials — illustrative sample content.</p>
       </div>
 
       <div class="rev-slider-wrap reveal" id="reviewsSlider" hidden role="region" aria-roledescription="carousel" aria-label="Client reviews and testimonials" aria-describedby="reviews-disclosure" tabindex="-1">
@@ -4373,10 +4362,42 @@ html[data-theme=light] #reviews .rev-card {
           </button>
           <div class="rev-viewport" id="revViewport">
             <div class="rev-track" id="revTrack">
-
-
-
-
+              <article class="rev-card">
+                <svg class="rev-border-light" style="--review-light-phase:-2s" fill="none" aria-hidden="true"><rect pathLength="100"/></svg>
+                <span class="rev-quote" aria-hidden="true">”</span>
+                <div class="rev-avatar" aria-hidden="true"><span class="rev-avatar-picture rev-avatar-ali"></span></div>
+                <h3>Ali Raza</h3>
+                <p class="rev-business">Northline Studio</p>
+                <div class="rev-rating" role="img" aria-label="Demo rating: 5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <p class="rev-text">“Very creative and reliable. The website looks modern, clean, and user-friendly.”</p>
+              </article>
+              <article class="rev-card">
+                <svg class="rev-border-light" style="--review-light-phase:-8s" fill="none" aria-hidden="true"><rect pathLength="100"/></svg>
+                <span class="rev-quote" aria-hidden="true">”</span>
+                <div class="rev-avatar" aria-hidden="true"><span class="rev-avatar-picture rev-avatar-usman"></span></div>
+                <h3>Usman Khan</h3>
+                <p class="rev-business">Cedarpoint Digital</p>
+                <div class="rev-rating" role="img" aria-label="Demo rating: 5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <p class="rev-text">“Excellent experience! Understood my requirements perfectly and delivered quality work.”</p>
+              </article>
+              <article class="rev-card">
+                <svg class="rev-border-light" style="--review-light-phase:-14s" fill="none" aria-hidden="true"><rect pathLength="100"/></svg>
+                <span class="rev-quote" aria-hidden="true">”</span>
+                <div class="rev-avatar" aria-hidden="true"><span class="rev-avatar-picture rev-avatar-bilal"></span></div>
+                <h3>Bilal Ahmed</h3>
+                <p class="rev-business">Blueforge Creative</p>
+                <div class="rev-rating" role="img" aria-label="Demo rating: 5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <p class="rev-text">“Great attention to detail and a very professional approach. I’m fully satisfied with the result.”</p>
+              </article>
+              <article class="rev-card">
+                <svg class="rev-border-light" style="--review-light-phase:-19s" fill="none" aria-hidden="true"><rect pathLength="100"/></svg>
+                <span class="rev-quote" aria-hidden="true">”</span>
+                <div class="rev-avatar" aria-hidden="true"><span class="rev-avatar-picture rev-avatar-hamza"></span></div>
+                <h3>Hamza Malik</h3>
+                <p class="rev-business">Pinefield Works</p>
+                <div class="rev-rating" role="img" aria-label="Demo rating: 5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <p class="rev-text">“Professional work, great communication, and delivered on time. Highly recommended!”</p>
+              </article>
             </div>
           </div>
           <button class="rev-arrow" id="revNext" type="button" aria-label="Next review" hidden>
@@ -4385,7 +4406,6 @@ html[data-theme=light] #reviews .rev-card {
         </div>
         <p id="revStatus" class="sr-only" role="status"></p>
       </div>
-      <div class="rev-empty"><p class="reviews-desc">No verified client reviews have been published yet.</p></div>
 
       <div class="rev-trust-bar reveal">
         <div class="rev-trust-item">
@@ -4405,7 +4425,6 @@ html[data-theme=light] #reviews .rev-card {
           <div><strong>Professional Service</strong><span>Clean Delivery</span></div>
         </div>
       </div>
-      <p class="rev-disclosure" id="reviews-disclosure">Illustrative testimonials — sample content.</p>
     </div>
   </section>
 

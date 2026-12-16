@@ -157,27 +157,6 @@ html[data-theme="light"] #reviews .rev-avatar {
 }
 html[data-theme="light"] #reviews .rev-dot[aria-current="true"]::before { background: var(--crimson-button); box-shadow: var(--crimson-halo); }
 
-/* Use the existing carousel-wide disclosure, and keep the card and section heights. */
-html[data-theme="light"] #reviews .rev-demo-badge { display: none; }
-html[data-theme="light"] #reviews .rev-card {
-  --review-padding: clamp(10px, 1.8dvh, 19px);
-  --review-badge-space: 24.1875px;
-  padding-block: calc(var(--review-padding) + var(--review-badge-space) / 2);
-}
-html[data-theme="light"] #reviews .rev-disclosure {
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 15px;
-}
-@media (min-width: 951px) and (max-height: 780px) {
-  html[data-theme="light"] #reviews .rev-card { --review-padding: 8px; }
-}
-@media (max-width: 680px) {
-  html[data-theme="light"] #reviews .rev-card { --review-padding: 12px; }
-}
-
-
 html[data-theme="light"] #faq {
   --faq-gold: var(--accent2);
   --faq-text: var(--text);
